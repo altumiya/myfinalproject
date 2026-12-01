@@ -1,137 +1,207 @@
 # Furniture Store Ecosystem
 
-A comprehensive, full-stack furniture e-commerce project. This repository is a monorepo containing three integrated applications: a customer storefront, an administration dashboard, and a backend API. Together, they provide a complete shopping experience and store management system.
+A full-stack furniture e-commerce platform with a customer storefront, an administration dashboard, and a Node.js API. This repository contains three applications that work together:
 
-## 📦 Project Structure
+- [`furniture-app`](./furniture-app): Customer storefront built with Next.js.
+- [`adminpanel`](./adminpanel): Catalog and order management dashboard built with React and Vite.
+- [`server`](./server): REST API built with Express and MongoDB.
 
-| Folder | Description | Tech Stack |
-| :--- | :--- | :--- |
-| `/furniture-app` | **Customer Storefront:** The public-facing e-commerce web application. | Next.js, React, Redux Toolkit, Tailwind CSS |
-| `/adminpanel` | **Admin Dashboard:** The management portal for catalog, orders, and content. | React, Vite, React Router, Tailwind CSS |
-| `/server` | **API Server:** The centralized backend serving both the storefront and admin panel. | Node.js, Express, MongoDB, Mongoose |
+## Features
 
----
+### Customer Storefront
 
-## 🏗️ Architecture
+- Browse products and categories
+- Search and filter the catalog
+- Shopping cart and wishlist
+- Customer authentication
+- Checkout and order management
+- Responsive interface with animations
+
+### Administration Dashboard
+
+- Product, category, subcategory, and attribute management
+- Customer and order management
+- Home page content management
+- Testimonials and FAQ management
+- Admin profile and company profile management
+
+### Backend API
+
+- Customer and administrator route groups
+- MongoDB persistence with Mongoose
+- JWT authentication
+- Image uploads
+- Shopping cart and order APIs
+- Razorpay integration support
+
+## Project Structure
 
 ```text
-┌─────────────────────┐       ┌─────────────────────┐
-│ Furniture Storefront│       │    Admin Panel      │
-│ Next.js / React     │       │    React / Vite     │
-└──────────┬──────────┘       └──────────┬──────────┘
-           │                              │
-           └──────────────┬───────────────┘
-                          ▼
-              ┌─────────────────────┐
-              │ API Server          │
-              │ Express / Node.js   │
-              └──────────┬──────────┘
-                         ▼
-              ┌─────────────────────┐
-              │ MongoDB             │
-              └─────────────────────┘
-🚀 Getting Started
-Prerequisites
-Before running the ecosystem, make sure you have:
+myfinalproject/
+├── furniture-app/   # Next.js customer storefront
+├── adminpanel/      # React + Vite administration dashboard
+└── server/          # Express API and MongoDB models
+```
 
-Node.js (v18 or later)
+## Architecture
 
-npm or yarn
+```text
+Customer Storefront (Next.js) ─┐
+                                ├──> Express API ──> MongoDB
+Admin Dashboard (React/Vite) ──┘          │
+                                          └──> Uploaded files (/uploads)
+```
 
-MongoDB (Running locally on mongodb://127.0.0.1:27017/ or via MongoDB Atlas)
+## Technology Stack
 
-First, clone the entire repository:
+| Application | Technologies |
+| --- | --- |
+| Storefront | Next.js 16, React 19, Redux Toolkit, Axios, Tailwind CSS, Framer Motion, Swiper |
+| Admin panel | React 19, Vite 8, React Router 7, Axios, Tailwind CSS 4, React Toastify |
+| Backend | Node.js, Express 5, MongoDB, Mongoose, JWT, bcrypt, Nodemailer, Multer, Razorpay |
 
-Bash
-git clone [https://github.com/altumiya/myfinalproject.git](https://github.com/yourusername/YOUR-NEW-REPO-NAME.git)
-cd YOUR-NEW-REPO-NAME
-1. API Server Setup (/server)
-The API exposes customer routes under /api/web and administration routes under /api/admin. It also serves uploaded images from /uploads/....
+## Prerequisites
 
-Installation & Configuration:
+- Node.js 18 or later
+- npm
+- MongoDB running locally or a MongoDB Atlas connection string
+- (Optional) Razorpay credentials for payment integration
 
-Bash
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/altumiya/myfinalproject.git
+cd myfinalproject
+```
+
+Open three terminals and run the API, admin panel, and storefront separately.
+
+### 1. Start the API server
+
+```bash
 cd server
 npm install
-Create a .env file inside the /server folder with the following credentials:
+```
 
-Code snippet
+Create `server/.env`:
+
+```dotenv
 PORT=8000
 DBNAME=furniture_store
 ADMINEMAIL=admin@example.com
 ADMINPASSWORD=replace-with-a-strong-password
-Start the Server:
+JWT_SECRET=replace-with-a-long-random-secret
+MONGODB_URI=mongodb://127.0.0.1:27017/
+```
 
-Bash
+> The repository's database connection configuration may use `DBNAME` or `MONGODB_URI` depending on the implementation. Verify `server/App/config/dbConnection.js` before starting the API.
+
+Start the server:
+
+```bash
 npm start
-The API will connect to MongoDB and run on http://localhost:8000.
+```
 
-2. Admin Panel Setup (/adminpanel)
-Provides tools for catalog administration (products, categories, attributes), order/customer oversight, and UI content management (sliders, testimonials, FAQs).
+The API runs at `http://localhost:8000`.
 
-Installation & Configuration:
-Open a new terminal window and run:
+### 2. Start the admin panel
 
-Bash
+```bash
 cd adminpanel
 npm install
-Create a .env file inside the /adminpanel folder:
+```
 
-Code snippet
-VITE_APIBASEURL=http://localhost:8000/api/admin
-Start the Admin Dashboard:
+Create `adminpanel/.env`:
 
-Bash
+```dotenv
+VITE_APIBASEURL=http://localhost:8000/api/admin/
+```
+
+Start the development server:
+
+```bash
 npm run dev
-The Admin Panel will run on http://localhost:5173.
+```
 
-3. Furniture Storefront Setup (/furniture-app)
-A modern shopping app featuring product browsing, a shopping cart, wishlists, secure checkout, and user account management. Uses Framer Motion for animations and Redux for state management.
+The admin panel runs at `http://localhost:5173` by default.
 
-Installation & Configuration:
-Open a third terminal window and run:
+### 3. Start the customer storefront
 
-Bash
+```bash
 cd furniture-app
 npm install
-Start the Storefront:
-
-Bash
 npm run dev
-The Storefront will run on http://localhost:3000.
+```
 
-🛠️ Tech Stack Details
-Storefront (furniture-app)
+The storefront runs at `http://localhost:3000` by default.
 
-Next.js 16 (App Router) & React 19
+## API Routes
 
-Redux Toolkit (Cart, Wishlist, User state)
+The API uses the following route prefixes:
 
-Tailwind CSS, Framer Motion, Swiper
+| Prefix | Purpose |
+| --- | --- |
+| `/api/web` | Customer-facing features |
+| `/api/web/auth` | Customer authentication |
+| `/api/web/home` | Storefront home content |
+| `/api/web/product` | Product and category data |
+| `/api/web/cart` | Shopping cart |
+| `/api/web/order` | Checkout and orders |
+| `/api/admin` | Administration features |
+| `/uploads/...` | Uploaded static images |
 
-Axios, SweetAlert2, React Toastify
+## Environment Variables
 
-Admin Dashboard (adminpanel)
+| Variable | Application | Description |
+| --- | --- | --- |
+| `PORT` | Server | API port; defaults in the code should not replace the configured value |
+| `DBNAME` | Server | MongoDB database name |
+| `MONGODB_URI` | Server | MongoDB connection URI, if supported by the database configuration |
+| `ADMINEMAIL` | Server | Initial administrator email |
+| `ADMINPASSWORD` | Server | Initial administrator password |
+| `JWT_SECRET` | Server | Secret used to sign and verify authentication tokens |
+| `VITE_APIBASEURL` | Admin panel | Base URL for API requests |
 
-React 19 & Vite 8
+Do not commit `.env` files or real credentials. Use different credentials for local development and production.
 
-React Router
+## Scripts
 
-Tailwind CSS 4
+### Server
 
-Axios, React Toastify
+```bash
+npm start       # Start the server with nodemon
+npm test        # Run test script (currently no tests are configured)
+```
 
-Backend API (server)
+### Admin panel
 
-Node.js & Express
+```bash
+npm run dev
+npm run build
+npm run preview
+npm run lint
+```
 
-MongoDB & Mongoose
+### Storefront
 
-Route Groups: /api/web/auth, /api/web/home, /api/web/product, /api/web/cart, /api/web/order, /api/admin
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
 
-📝 Notes
-Database: The API's database connection currently targets a local MongoDB instance. Update the server code if using a hosted database.
+## Production Notes
 
-CORS: Ensure CORS is configured appropriately in the Express server when deploying the frontends and API to different domains.
+- Update API URLs in the frontend environment files for the deployed backend.
+- Configure CORS to allow the deployed storefront and admin domains.
+- Use a hosted MongoDB database and restrict network access appropriately.
+- Serve uploaded files through a persistent storage location or object storage; local files may be lost on ephemeral hosting platforms.
+- Generate strong, unique secrets and administrator credentials.
+- Add an appropriate open-source license if the repository is intended for public distribution.
 
-License: This project does not currently include a license file. Add an appropriate license before public distribution.
+## License
+
+No license file is currently included. Consult the repository owner before reusing or distributing this project.
